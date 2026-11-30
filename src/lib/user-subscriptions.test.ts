@@ -27,15 +27,17 @@ describe("chatgpt subscription metadata", () => {
 			hermesProviderId: "openai-codex",
 			authMode: "chatgpt",
 			credentialKind: "oauth",
-			defaultModel: "gpt-5.6-terra",
+			defaultModel: "gpt-6.2-sol",
 			models: [
+				"gpt-6.2-astra",
+				"gpt-6.2-sol",
+				"gpt-6.1-sol",
+				"gpt-6.1-terra",
+				"gpt-6-astra",
+				"gpt-6-luna",
 				"gpt-5.6-sol",
 				"gpt-5.6-terra",
 				"gpt-5.6-luna",
-				"gpt-5.5",
-				"gpt-5.5-pro",
-				"gpt-5.4-mini",
-				"gpt-5.4",
 				"gpt-5.3-codex",
 				"gpt-5.3-codex-spark",
 			],
@@ -43,11 +45,11 @@ describe("chatgpt subscription metadata", () => {
 	});
 
 	it("accepts suggested and custom ChatGPT models", () => {
-		expect(isValidSubscriptionModel("chatgpt", "gpt-5.6-terra")).toBe(true);
+		expect(isValidSubscriptionModel("chatgpt", "gpt-6.1-sol")).toBe(true);
 		expect(isValidSubscriptionModel("chatgpt", "gpt-5.3-codex-spark")).toBe(
 			true,
 		);
-		expect(isValidSubscriptionModel("chatgpt", "gpt-6-preview")).toBe(true);
+		expect(isValidSubscriptionModel("chatgpt", "gpt-7-preview")).toBe(true);
 	});
 });
 

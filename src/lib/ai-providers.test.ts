@@ -15,7 +15,7 @@ describe("MODEL_VALIDATION_REGEX", () => {
 		expect(MODEL_VALIDATION_REGEX.test("gpt-5.6-sol")).toBe(true);
 		expect(MODEL_VALIDATION_REGEX.test("gpt-5.6-terra")).toBe(true);
 		expect(MODEL_VALIDATION_REGEX.test("gpt-5.6-luna")).toBe(true);
-		expect(MODEL_VALIDATION_REGEX.test("claude-fable-5")).toBe(true);
+		expect(MODEL_VALIDATION_REGEX.test("claude-fable-5-2")).toBe(true);
 		expect(MODEL_VALIDATION_REGEX.test("claude-haiku-4-5")).toBe(true);
 		expect(MODEL_VALIDATION_REGEX.test("openai/gpt-4o-mini")).toBe(true);
 		expect(MODEL_VALIDATION_REGEX.test("llama3")).toBe(true);
@@ -100,35 +100,36 @@ describe("api provider metadata", () => {
 	it("exposes current OpenAI and Anthropic model suggestions", () => {
 		expect(apiProviderOptions.find(({ id }) => id === "openai")).toMatchObject({
 			models: [
+				"gpt-6.2-astra",
+				"gpt-6.2-sol",
+				"gpt-6.1-sol",
+				"gpt-6.1-terra",
+				"gpt-6-astra",
+				"gpt-6-luna",
 				"gpt-5.6-sol",
 				"gpt-5.6-terra",
 				"gpt-5.6-luna",
-				"gpt-5.5",
-				"gpt-5.5-pro",
-				"gpt-5.4",
-				"gpt-5.4-mini",
-				"gpt-5.4-nano",
 			],
-			defaultModel: "gpt-5.6-terra",
+			defaultModel: "gpt-6.2-sol",
 		});
 		expect(
 			apiProviderOptions.find(({ id }) => id === "anthropic"),
 		).toMatchObject({
 			models: [
-				"claude-fable-5",
+				"claude-fable-5-2",
+				"claude-opus-5-5",
+				"claude-sonnet-5-5",
+				"claude-haiku-5-5",
 				"claude-opus-5",
 				"claude-sonnet-5",
-				"claude-haiku-4-5",
-				"claude-opus-4-8",
-				"claude-sonnet-4-6",
 			],
-			defaultModel: "claude-sonnet-5",
+			defaultModel: "claude-sonnet-5-5",
 		});
 	});
 
 	it("accepts suggested and custom OpenAI models", () => {
-		expect(isValidAiModel("openai", "gpt-5.6-terra")).toBe(true);
-		expect(isValidAiModel("openai", "gpt-6-preview")).toBe(true);
+		expect(isValidAiModel("openai", "gpt-6.1-sol")).toBe(true);
+		expect(isValidAiModel("openai", "gpt-7-preview")).toBe(true);
 	});
 
 	it("includes deepseek as a first-class API provider", () => {

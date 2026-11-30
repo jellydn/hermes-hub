@@ -866,8 +866,8 @@ All providers accept any valid model ID via free-text input — the listed model
 
 | Provider     | Suggested models                                                                                                                   | Default                          |
 | ------------ | ---------------------------------------------------------------------------------------------------------------------------------- | -------------------------------- |
-| openai       | `gpt-5.6-sol`, `gpt-5.6-terra`, `gpt-5.6-luna`, `gpt-5.5`, `gpt-5.5-pro`, `gpt-5.4`, `gpt-5.4-mini`, `gpt-5.4-nano`                | `gpt-5.6-terra`                  |
-| anthropic    | `claude-fable-5`, `claude-opus-5`, `claude-sonnet-5`, `claude-haiku-4-5`, `claude-opus-4-8`, `claude-sonnet-4-6`                   | `claude-sonnet-5`                |
+| openai       | `gpt-6.2-astra`, `gpt-6.2-sol`, `gpt-6.1-sol`, `gpt-6.1-terra`, `gpt-6-astra`, `gpt-6-luna`, `gpt-5.6-sol`, `gpt-5.6-terra`, `gpt-5.6-luna` | `gpt-6.2-sol`                    |
+| anthropic    | `claude-fable-5-2`, `claude-opus-5-5`, `claude-sonnet-5-5`, `claude-haiku-5-5`, `claude-opus-5`, `claude-sonnet-5`                 | `claude-sonnet-5-5`              |
 | openrouter   | _(no suggestions — enter any routed model ID)_                                                                                     | `openai/gpt-4o-mini`             |
 | ollama       | _(no suggestions — enter any local model ID)_                                                                                      | `llama3`                         |
 | deepseek     | `deepseek-v4-flash`, `deepseek-v4-pro`                                                                                             | `deepseek-v4-flash`              |
@@ -971,7 +971,7 @@ Saves a subscription configuration (ChatGPT OAuth, MiMo credential, or Command C
 ```json
 {
 	"subscriptionProvider": "chatgpt",
-	"model": "gpt-5.6-terra"
+	"model": "gpt-6.2-sol"
 }
 ```
 
@@ -1011,7 +1011,7 @@ Command Code Coding Plan credentials are stored and deployed with `${BETTER_AUTH
 
 | Subscription          | Models                                                                       | Default                    |
 | --------------------- | ---------------------------------------------------------------------------- | -------------------------- |
-| chatgpt               | `gpt-5.5`, `gpt-5.4-mini`, `gpt-5.4`, `gpt-5.3-codex`, `gpt-5.3-codex-spark` | `gpt-5.5`                  |
+| chatgpt               | `gpt-6.2-astra`, `gpt-6.2-sol`, `gpt-6.1-sol`, `gpt-6.1-terra`, `gpt-6-astra`, `gpt-6-luna`, `gpt-5.6-sol`, `gpt-5.6-terra`, `gpt-5.6-luna`, `gpt-5.3-codex`, `gpt-5.3-codex-spark` | `gpt-6.2-sol`              |
 | mimo                  | `mimo-v2.5-pro`, `mimo-v2.5`                                                | `mimo-v2.5-pro`            |
 | commandcode           | `taste-1`, `deepseek/deepseek-v4-flash`, `deepseek/deepseek-v4-pro`, `minimax/minimax-m3`, `mimo/mimo-v2.5-pro`, `mimo/mimo-v2.5` | `deepseek/deepseek-v4-flash` |
 

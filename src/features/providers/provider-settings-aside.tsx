@@ -89,8 +89,8 @@ export function ProviderSettingsAside({
 				<p className="island-kicker mb-2">Supported providers</p>
 				<ul className="m-0 space-y-2 pl-5 text-sm text-[var(--sea-ink-soft)]">
 					<li>
-						<strong className="text-[var(--sea-ink)]">OpenAI</strong> — GPT-5.6,
-						GPT-5.5, and GPT-5.4 variants
+						<strong className="text-[var(--sea-ink)]">OpenAI</strong> — GPT-6.2,
+						GPT-6.1, GPT-6, and GPT-5.6 variants
 					</li>
 					<li>
 						<strong className="text-[var(--sea-ink)]">Anthropic</strong> —
