@@ -26,7 +26,6 @@ export function SettingsPage() {
 			userEmail={session.user.email}
 			title="Settings"
 			description="Configure Hermes agent identity, MCP servers, and workspace preferences."
-			kicker="Workspace"
 		>
 			<div className="mb-6 flex flex-wrap gap-2">
 				<button

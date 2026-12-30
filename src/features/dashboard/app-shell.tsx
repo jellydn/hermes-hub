@@ -19,7 +19,7 @@ import { cn } from "#/lib/utils";
 const appNavigation = [
 	{ to: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
 	{ to: "/servers", label: "Servers", icon: Server },
-	{ to: "/ai-provider", label: "AI Provider", icon: Sparkles },
+	{ to: "/ai-provider", label: "AI provider", icon: Sparkles },
 	{ to: "/telegram", label: "Telegram", icon: Bot },
 	{ to: "/logs", label: "Logs", icon: Logs },
 	{ to: "/settings", label: "Settings", icon: Settings },
@@ -29,7 +29,6 @@ type AppShellProps = {
 	userEmail: string;
 	title: string;
 	description: string;
-	kicker: string;
 	actions?: ReactNode;
 	children: ReactNode;
 };
@@ -38,7 +37,6 @@ export function AppShell({
 	actions,
 	children,
 	description,
-	kicker,
 	title,
 	userEmail,
 }: AppShellProps) {
@@ -54,13 +52,18 @@ export function AppShell({
 		<main className="w-full max-w-none px-4 sm:px-6 lg:px-8 pb-10 pt-8 lg:pt-10">
 			<div className="grid gap-6 lg:grid-cols-[260px_minmax(0,1fr)] lg:items-start">
 				<aside className="space-y-4 lg:sticky lg:top-24">
-					<div className="island-shell flex items-center justify-between rounded-[1.75rem] px-5 py-4 lg:hidden">
-						<div>
-							<p className="island-kicker mb-1">Workspace Menu</p>
-							<p className="m-0 text-sm font-semibold text-[var(--sea-ink)]">
-								HermesHub navigation
-							</p>
-						</div>
+					<div className="flex justify-end gap-3 lg:hidden">
+						<Button
+							type="button"
+							variant="secondary"
+							size="sm"
+							onClick={() => {
+								void handleLogout();
+							}}
+						>
+							<LogOut className="h-4 w-4" aria-hidden="true" />
+							<span>Log out</span>
+						</Button>
 						<Button
 							type="button"
 							variant="secondary"
@@ -85,14 +88,7 @@ export function AppShell({
 							isSidebarOpen ? "block" : "hidden lg:block",
 						)}
 					>
-						<div className="border-b border-[var(--line)] px-2 pb-4">
-							<p className="island-kicker mb-2">HermesHub</p>
-							<h1 className="m-0 text-lg font-semibold text-[var(--sea-ink)]">
-								Zero-terminal ops for your Hermes agent
-							</h1>
-						</div>
-
-						<nav className="mt-4 space-y-1.5" aria-label="Sidebar">
+						<nav className="space-y-1.5" aria-label="Sidebar">
 							{appNavigation.map(({ icon: Icon, label, to }) => (
 								<Link
 									key={to}
@@ -122,7 +118,7 @@ export function AppShell({
 									type="button"
 									variant="ghost"
 									size="icon"
-									className="h-8 w-8 shrink-0 text-[var(--sea-ink-soft)] hover:bg-[var(--chip-line)] hover:text-[var(--sea-ink)]"
+									className="hidden h-8 w-8 shrink-0 text-[var(--sea-ink-soft)] lg:inline-flex hover:bg-[var(--chip-line)] hover:text-[var(--sea-ink)]"
 									onClick={() => {
 										void handleLogout();
 									}}
@@ -139,29 +135,19 @@ export function AppShell({
 					<div className="island-shell rounded-[2rem] px-6 py-6 sm:px-8">
 						<div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
 							<div className="min-w-0">
-								<p className="island-kicker mb-2">{kicker}</p>
-								<h2 className="display-title m-0 text-3xl font-bold tracking-tight text-[var(--sea-ink)] sm:text-4xl">
+								<h1 className="display-title m-0 text-3xl font-bold tracking-tight text-[var(--sea-ink)] sm:text-4xl">
 									{title}
-								</h2>
+								</h1>
 								<p className="mt-3 max-w-2xl text-sm text-[var(--sea-ink-soft)] sm:text-base">
 									{description}
 								</p>
 							</div>
 
-							<div className="flex flex-wrap items-center gap-3 lg:justify-end">
-								{actions}
-								<Button
-									type="button"
-									variant="secondary"
-									size="sm"
-									onClick={() => {
-										void handleLogout();
-									}}
-								>
-									<LogOut className="h-4 w-4" aria-hidden="true" />
-									<span>Log out</span>
-								</Button>
-							</div>
+							{actions ? (
+								<div className="flex flex-wrap items-center gap-3 lg:justify-end">
+									{actions}
+								</div>
+							) : null}
 						</div>
 					</div>
 

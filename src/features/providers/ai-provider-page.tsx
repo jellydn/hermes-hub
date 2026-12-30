@@ -12,9 +12,8 @@ export function AiProviderPage() {
 	return (
 		<AppShell
 			userEmail={session.user.email}
-			title="AI Provider"
+			title="AI provider"
 			description="Choose a subscription or bring your own API key, then deploy the active model access to Hermes."
-			kicker="Access Methods"
 		>
 			<ProviderSettings
 				initialAccess={modelAccess ?? null}

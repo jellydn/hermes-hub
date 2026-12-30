@@ -76,13 +76,8 @@ export function ServerDetailPage() {
 	return (
 		<AppShell
 			userEmail={session.user.email}
-			title={
-				serverDetail?.server.label
-					? `Manage server · ${serverDetail.server.label}`
-					: "Manage server"
-			}
-			description="Review the connected VPS, save SSH basics in place, run recovery actions with confirmation, and jump straight into install progress when you need it."
-			kicker="Manage server"
+			title={serverDetail?.server.label ?? "Manage server"}
+			description="Edit SSH details, run recovery actions, and open the install log."
 		>
 			{isLoading ? (
 				<section className="island-shell rounded-[2rem] p-6 sm:p-8">

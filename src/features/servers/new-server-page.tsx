@@ -114,8 +114,7 @@ export function NewServerPage() {
 		<AppShell
 			userEmail={session.user.email}
 			title="New server"
-			description="Walk through the new-server connection flow, verify the SSH details, and hand a clean payload to the backend connection step before you install Hermes."
-			kicker="New server"
+			description="Enter the SSH details. HermesHub checks the connection before it installs Hermes."
 		>
 			<section className="mb-6 grid gap-4 xl:grid-cols-[minmax(0,1fr)_320px]">
 				<div className="island-shell rounded-[2rem] p-6 sm:p-8">

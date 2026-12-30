@@ -14,8 +14,7 @@ export function ServersIndexPage() {
 		<AppShell
 			userEmail={session.user.email}
 			title="Servers"
-			description="List every connected VPS, jump into the populated manage form for an existing server, or start a fresh server connection when you need another target."
-			kicker="Infrastructure"
+			description="Every VPS you connected. Open one to manage it, or add another."
 			actions={
 				<Button asChild>
 					<Link to="/servers/new">

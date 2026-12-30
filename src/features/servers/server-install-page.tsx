@@ -13,9 +13,8 @@ export function ServerInstallPage() {
 	return (
 		<AppShell
 			userEmail={session.user.email}
-			title="Install Progress"
-			description="Track the Hermes install in real time, review the log stream, and resume from the latest persisted progress if you return later."
-			kicker="Deployment"
+			title="Install progress"
+			description="Live install log for this server. Progress is saved, so you can leave and come back."
 		>
 			<ServerInstallProgress
 				key={id}
