@@ -18,9 +18,9 @@ export function ServerList({ servers }: ServerListProps) {
 		return (
 			<section className="island-shell rounded-[2rem] p-6 sm:p-8">
 				<p className="island-kicker mb-2">No servers yet</p>
-				<h3 className="m-0 text-2xl font-semibold text-[var(--sea-ink)]">
+				<h2 className="m-0 text-2xl font-semibold text-[var(--sea-ink)]">
 					Add your first server
-				</h3>
+				</h2>
 				<p className="mt-3 mb-0 max-w-2xl text-sm text-[var(--sea-ink-soft)] sm:text-base">
 					Start a new connection draft to verify SSH access, save the basics,
 					and launch the Hermes install flow from one place.
@@ -45,9 +45,9 @@ export function ServerList({ servers }: ServerListProps) {
 					<div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
 						<div>
 							<p className="island-kicker mb-2">Managed server</p>
-							<h3 className="m-0 text-2xl font-semibold text-[var(--sea-ink)]">
+							<h2 className="m-0 text-2xl font-semibold text-[var(--sea-ink)]">
 								{server.label}
-							</h3>
+							</h2>
 							<p className="mt-3 mb-0 text-sm text-[var(--sea-ink-soft)] sm:text-base">
 								{maskHost(server.host)}
 								{formatOsSummary(server) ? ` · ${formatOsSummary(server)}` : ""}

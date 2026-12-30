@@ -39,7 +39,7 @@ export function ProviderSettings({
 						}`}
 					>
 						<div className="mb-2 flex flex-col gap-1">
-							<h3 className="m-0 flex items-center gap-3 text-xl font-semibold text-[var(--sea-ink)]">
+							<h2 className="m-0 flex items-center gap-3 text-xl font-semibold text-[var(--sea-ink)]">
 								Subscriptions
 								{subscriptionActive ? (
 									<span className="rounded-full bg-[rgba(79,184,178,0.2)] px-2.5 py-0.5 text-xs font-semibold text-[var(--lagoon-deep)]">
@@ -51,7 +51,7 @@ export function ProviderSettings({
 										Inactive
 									</span>
 								) : null}
-							</h3>
+							</h2>
 							<p className="m-1 max-w-2xl text-sm text-[var(--sea-ink-soft)]">
 								Use your existing subscription access to power Hermes on your
 								deployed server.
@@ -88,7 +88,7 @@ export function ProviderSettings({
 						}`}
 					>
 						<div className="mb-2 flex flex-col gap-1">
-							<h3 className="m-0 flex items-center gap-3 text-xl font-semibold text-[var(--sea-ink)]">
+							<h2 className="m-0 flex items-center gap-3 text-xl font-semibold text-[var(--sea-ink)]">
 								API Keys
 								{apiActive ? (
 									<span className="rounded-full bg-[rgba(79,184,178,0.2)] px-2.5 py-0.5 text-xs font-semibold text-[var(--lagoon-deep)]">
@@ -100,7 +100,7 @@ export function ProviderSettings({
 										Inactive
 									</span>
 								) : null}
-							</h3>
+							</h2>
 							<p className="m-0 max-w-2xl text-sm text-[var(--sea-ink-soft)]">
 								Bring your own API key from any supported provider.
 							</p>

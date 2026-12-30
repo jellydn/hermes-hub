@@ -186,9 +186,9 @@ export function DashboardStatusOverview({
 			>
 				<div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
 					<div>
-						<h3 className="display-title mb-3 text-3xl font-bold tracking-tight text-[var(--sea-ink)] sm:text-4xl">
+						<h2 className="display-title mb-3 text-3xl font-bold tracking-tight text-[var(--sea-ink)] sm:text-4xl">
 							{snapshot?.server?.label ?? "No VPS connected"}
-						</h3>
+						</h2>
 						<p className="m-0 max-w-2xl text-sm text-[var(--sea-ink-soft)] sm:text-base">
 							{snapshot?.server
 								? `${maskHost(snapshot.server.host)}${
@@ -438,9 +438,9 @@ function StatusCard({
 	return (
 		<article className="island-shell flex flex-col rounded-[2rem] p-5">
 			<p className="island-kicker mb-2">{label}</p>
-			<h3 className="m-0 text-lg font-semibold text-[var(--sea-ink)]">
+			<h2 className="m-0 text-lg font-semibold text-[var(--sea-ink)]">
 				{title}
-			</h3>
+			</h2>
 			<p className="mt-2 mb-0 text-sm text-[var(--sea-ink-soft)]">{detail}</p>
 			{children}
 			{meta ? (

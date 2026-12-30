@@ -178,9 +178,9 @@ export function TelegramModelAccessSection({
 		<section className="island-shell rounded-[2rem] p-6 sm:p-8">
 			<div className="mb-6 flex flex-col gap-3">
 				<p className="island-kicker m-0">Model Access</p>
-				<h3 className="m-0 text-2xl font-semibold text-[var(--sea-ink)]">
+				<h2 className="m-0 text-2xl font-semibold text-[var(--sea-ink)]">
 					Switch model or provider
-				</h3>
+				</h2>
 				<p className="m-0 max-w-2xl text-sm text-[var(--sea-ink-soft)] sm:text-base">
 					Choose a saved AI provider or subscription and model to use with the
 					deployed Hermes runtime.

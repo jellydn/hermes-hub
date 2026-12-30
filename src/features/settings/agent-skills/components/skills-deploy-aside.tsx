@@ -168,11 +168,11 @@ export function SkillsDeployAside({
 		<aside className="space-y-4">
 			<section className="island-shell rounded-[2rem] p-6">
 				<p className="island-kicker mb-2">Saved state</p>
-				<h3 className="m-0 text-xl font-semibold text-[var(--sea-ink)]">
+				<h2 className="m-0 text-xl font-semibold text-[var(--sea-ink)]">
 					{skills.length > 0
 						? `${skills.length} skill${skills.length === 1 ? "" : "s"} saved`
 						: "No skills saved"}
-				</h3>
+				</h2>
 				{skills.length > 0 ? (
 					<p className="mt-3 mb-0 text-sm text-[var(--sea-ink-soft)]">
 						{enabledCount} enabled, {skills.length - enabledCount} disabled.
@@ -223,10 +223,10 @@ export function SkillsDeployAside({
 						</FormFeedback>
 					) : remoteInventory ? (
 						<div className="space-y-3" id="remote-inventory-details">
-							<h4 className="m-0 text-lg font-semibold text-[var(--sea-ink)]">
+							<h3 className="m-0 text-lg font-semibold text-[var(--sea-ink)]">
 								{remoteInventory.count} remote skill
 								{remoteInventory.count === 1 ? "" : "s"}
-							</h4>
+							</h3>
 
 							{skills.length > 0 && (
 								<ManagedSkillSummary

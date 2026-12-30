@@ -22,9 +22,9 @@ export function McpSavedServersList({
 		<section className="island-shell rounded-[2rem] p-6 sm:p-8">
 			<div className="mb-6">
 				<p className="island-kicker m-0">Saved servers</p>
-				<h3 className="m-0 text-2xl font-semibold text-[var(--sea-ink)]">
+				<h2 className="m-0 text-2xl font-semibold text-[var(--sea-ink)]">
 					Your MCP servers
-				</h3>
+				</h2>
 			</div>
 
 			{servers.length === 0 ? (

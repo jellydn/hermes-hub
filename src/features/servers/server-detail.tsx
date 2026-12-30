@@ -98,9 +98,9 @@ export function ServerDetail({
 					<div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
 						<div>
 							<p className="island-kicker mb-2">Manage server</p>
-							<h3 className="m-0 text-2xl font-semibold text-[var(--sea-ink)]">
+							<h2 className="m-0 text-2xl font-semibold text-[var(--sea-ink)]">
 								{detail.server.label}
-							</h3>
+							</h2>
 							<p className="mt-3 mb-0 max-w-2xl text-sm text-[var(--sea-ink-soft)] sm:text-base">
 								Review the saved SSH basics, make small edits in place, and jump
 								straight into the Hermes install flow when you are ready.

@@ -37,9 +37,9 @@ export function McpAdvancedSetupSection({
 			<div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
 				<div>
 					<p className="island-kicker m-0">Advanced setup</p>
-					<h3 className="m-0 text-2xl font-semibold text-[var(--sea-ink)]">
+					<h2 className="m-0 text-2xl font-semibold text-[var(--sea-ink)]">
 						Custom MCP configuration
-					</h3>
+					</h2>
 					<p className="m-0 mt-2 max-w-2xl text-sm text-[var(--sea-ink-soft)] sm:text-base">
 						Define stdio or HTTP MCP servers manually when you need full control
 						over command, URL, secrets, and tool filters.

@@ -73,9 +73,9 @@ export function SubscriptionSelectionPanel({
 	return (
 		<section className="island-shell rounded-[2rem] p-6 sm:p-8">
 			<div className="mb-8 flex flex-col gap-3">
-				<h3 className="m-0 text-2xl font-semibold text-[var(--sea-ink)]">
+				<h2 className="m-0 text-2xl font-semibold text-[var(--sea-ink)]">
 					Use your subscription access
-				</h3>
+				</h2>
 				<p className="m-0 max-w-2xl text-sm text-[var(--sea-ink-soft)] sm:text-base">
 					Choose ChatGPT device-code login, MiMo Token Plan, Command Code Coding
 					Plan, or OpenCode Go credentials to power Hermes on your deployed
@@ -106,9 +106,9 @@ export function SubscriptionSelectionPanel({
 								onChange={() => onSubscriptionChange(option.id)}
 								className="sr-only"
 							/>
-							<h4 className="m-0 text-base font-semibold text-[var(--sea-ink)]">
+							<h3 className="m-0 text-base font-semibold text-[var(--sea-ink)]">
 								{option.label}
-							</h4>
+							</h3>
 							<p className="mt-2 mb-0 text-sm text-[var(--sea-ink-soft)]">
 								{option.description}
 							</p>

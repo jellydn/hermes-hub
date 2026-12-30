@@ -58,9 +58,9 @@ export function ActiveRuntimeCard({
 				</div>
 				<div>
 					<p className="island-kicker m-1">Active Runtime</p>
-					<h3 className="m-0 text-lg font-semibold text-[var(--sea-ink)]">
+					<h2 className="m-0 text-lg font-semibold text-[var(--sea-ink)]">
 						{activeLabel ?? "Not configured"}
-					</h3>
+					</h2>
 				</div>
 			</div>
 

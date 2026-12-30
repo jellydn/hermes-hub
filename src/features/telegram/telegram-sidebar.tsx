@@ -30,9 +30,9 @@ export function TelegramSidebar({
 		<aside className="space-y-4">
 			<section className="island-shell rounded-[2rem] p-6">
 				<p className="island-kicker mb-2">Connected bot</p>
-				<h3 className="m-0 text-xl font-semibold text-[var(--sea-ink)]">
+				<h2 className="m-0 text-xl font-semibold text-[var(--sea-ink)]">
 					{savedConfig?.botUsername ?? "No Telegram bot connected"}
-				</h3>
+				</h2>
 				<p className="mt-3 mb-0 text-sm text-[var(--sea-ink-soft)]">
 					{savedConfig
 						? `Status: ${savedConfig.isActive ? "Connected" : "Disconnected"}`

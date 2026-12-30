@@ -119,9 +119,9 @@ export function NewServerPage() {
 			<section className="mb-6 grid gap-4 xl:grid-cols-[minmax(0,1fr)_320px]">
 				<div className="island-shell rounded-[2rem] p-6 sm:p-8">
 					<p className="island-kicker mb-2">New connection plan</p>
-					<h3 className="m-0 text-xl font-semibold text-[var(--sea-ink)]">
+					<h2 className="m-0 text-xl font-semibold text-[var(--sea-ink)]">
 						Guide one secure SSH connection from details to review.
-					</h3>
+					</h2>
 					<p className="mt-3 mb-0 max-w-3xl text-sm text-[var(--sea-ink-soft)] sm:text-base">
 						This wizard keeps the form local until submission, validates the
 						host and port before moving on, and prepares the payload the SSH
@@ -171,9 +171,9 @@ export function NewServerPage() {
 				<section className="mt-6 grid gap-4 xl:grid-cols-[minmax(0,1fr)_320px]">
 					<div className="island-shell rounded-[2rem] p-6 sm:p-8">
 						<p className="island-kicker mb-2">Verified server</p>
-						<h3 className="m-0 text-2xl font-semibold text-[var(--sea-ink)]">
+						<h2 className="m-0 text-2xl font-semibold text-[var(--sea-ink)]">
 							{state.connectedServer.label} is ready for install
-						</h3>
+						</h2>
 						<p className="mt-3 mb-6 max-w-2xl text-sm text-[var(--sea-ink-soft)] sm:text-base">
 							SSH verification passed. Start the Hermes install to open the live
 							progress page with streaming logs.

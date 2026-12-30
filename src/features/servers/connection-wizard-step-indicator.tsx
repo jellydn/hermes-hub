@@ -40,9 +40,9 @@ export function ConnectionWizardStepIndicator({
 							</div>
 							<div>
 								<p className="island-kicker mb-2">Step {number}</p>
-								<h3 className="m-0 text-base font-semibold text-[var(--sea-ink)]">
+								<h2 className="m-0 text-base font-semibold text-[var(--sea-ink)]">
 									{title}
-								</h3>
+								</h2>
 								<p className="mt-2 mb-0 text-sm text-[var(--sea-ink-soft)]">
 									{description}
 								</p>

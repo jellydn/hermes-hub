@@ -25,9 +25,9 @@ export function McpRecommendedPresets({
 		<section className="island-shell rounded-[2rem] p-6 sm:p-8">
 			<div className="mb-6">
 				<p className="island-kicker m-0">Recommended MCP servers</p>
-				<h3 className="m-0 text-2xl font-semibold text-[var(--sea-ink)]">
+				<h2 className="m-0 text-2xl font-semibold text-[var(--sea-ink)]">
 					Start with a curated preset
-				</h3>
+				</h2>
 				<p className="m-0 mt-2 max-w-2xl text-sm text-[var(--sea-ink-soft)] sm:text-base">
 					Choose a beginner-friendly MCP server, save it to HermesHub, then
 					deploy MCP settings to install it on your VPS.
