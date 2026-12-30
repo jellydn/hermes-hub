@@ -70,9 +70,9 @@ export function LogsViewer({ initialLogs }: LogsViewerProps) {
 				<div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
 					<div>
 						<p className="island-kicker mb-2">History viewer</p>
-						<h3 className="m-0 text-2xl font-semibold text-[var(--sea-ink)]">
+						<h2 className="m-0 text-2xl font-semibold text-[var(--sea-ink)]">
 							Install and action history
-						</h3>
+						</h2>
 						<p className="mt-3 mb-0 max-w-2xl text-sm text-[var(--sea-ink-soft)] sm:text-base">
 							Review install output, inspect restart/update/rollback results,
 							and select text to copy when you need to share it.
@@ -177,9 +177,9 @@ function LogPanel({
 	return (
 		<section className="island-shell rounded-[2rem] p-6">
 			<p className="island-kicker mb-2">Read-only</p>
-			<h3 className="m-0 text-xl font-semibold text-[var(--sea-ink)]">
+			<h2 className="m-0 text-xl font-semibold text-[var(--sea-ink)]">
 				{title}
-			</h3>
+			</h2>
 			<div className="mt-4 min-h-64 overflow-x-auto rounded-[1.5rem] border border-[var(--chip-line)] bg-[var(--chip-bg)] p-4 font-mono text-sm text-[var(--sea-ink)]">
 				{lines.length > 0 ? (
 					<pre className="m-0 whitespace-pre-wrap break-words">

@@ -17,13 +17,13 @@ export function McpSettingsAside({
 		<aside className="space-y-4">
 			<section className="island-shell rounded-[2rem] p-6">
 				<p className="island-kicker mb-2">Saved state</p>
-				<h3 className="m-0 text-xl font-semibold text-[var(--sea-ink)]">
+				<h2 className="m-0 text-xl font-semibold text-[var(--sea-ink)]">
 					{servers.length > 0
 						? `${servers.length} MCP server${
 								servers.length === 1 ? "" : "s"
 							} saved`
 						: "No MCP servers saved"}
-				</h3>
+				</h2>
 				{servers.length > 0 ? (
 					<p className="mt-3 mb-0 text-sm text-[var(--sea-ink-soft)]">
 						{enabledCount} enabled, {servers.length - enabledCount} disabled.

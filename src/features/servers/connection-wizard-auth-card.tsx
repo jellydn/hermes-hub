@@ -25,9 +25,9 @@ export function AuthCard({
 			</div>
 			<div className="space-y-2">
 				<div className="flex items-center justify-between gap-3">
-					<h4 className="m-0 text-base font-semibold text-[var(--sea-ink)]">
+					<h3 className="m-0 text-base font-semibold text-[var(--sea-ink)]">
 						{title}
-					</h4>
+					</h3>
 					<span
 						className={cn(
 							"rounded-full px-3 py-1 text-xs font-semibold",

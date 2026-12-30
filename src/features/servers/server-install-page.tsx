@@ -3,7 +3,7 @@ import { getRouteApi } from "@tanstack/react-router";
 import { AppShell } from "#/features/dashboard/app-shell";
 import { ServerInstallProgress } from "#/features/servers/install-progress";
 
-const serverInstallRouteApi = getRouteApi("/servers/$id/install");
+const serverInstallRouteApi = getRouteApi("/servers/$id_/install");
 
 export function ServerInstallPage() {
 	const { session } = serverInstallRouteApi.useRouteContext();
@@ -13,9 +13,8 @@ export function ServerInstallPage() {
 	return (
 		<AppShell
 			userEmail={session.user.email}
-			title="Install Progress"
-			description="Track the Hermes install in real time, review the log stream, and resume from the latest persisted progress if you return later."
-			kicker="Deployment"
+			title="Install progress"
+			description="Live install log for this server. Progress is saved, so you can leave and come back."
 		>
 			<ServerInstallProgress
 				key={id}

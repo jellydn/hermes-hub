@@ -55,9 +55,9 @@ export function SkillForm({
 				<p className="island-kicker m-0">
 					{isEditing ? "Edit Skill" : "Add Skill"}
 				</p>
-				<h3 className="m-0 text-xl font-semibold text-[var(--sea-ink)]">
+				<h2 className="m-0 text-xl font-semibold text-[var(--sea-ink)]">
 					{isEditing ? `Modify ${form.name}` : "Configure New Skill"}
-				</h3>
+				</h2>
 			</div>
 
 			<div className="space-y-4">

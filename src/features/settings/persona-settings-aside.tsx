@@ -17,9 +17,9 @@ export function PersonaSettingsAside({
 		<aside className="space-y-4">
 			<section className="island-shell rounded-[2rem] p-6">
 				<p className="island-kicker mb-2">Saved state</p>
-				<h3 className="m-0 text-xl font-semibold text-[var(--sea-ink)]">
+				<h2 className="m-0 text-xl font-semibold text-[var(--sea-ink)]">
 					{hasSavedPersona ? "Persona saved" : "No persona saved"}
-				</h3>
+				</h2>
 				{savedSettings ? (
 					<p className="mt-3 mb-0 text-sm text-[var(--sea-ink-soft)]">
 						Last saved: {new Date(savedSettings.updatedAt).toLocaleString()}

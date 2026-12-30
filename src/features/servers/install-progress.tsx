@@ -52,9 +52,9 @@ export function ServerInstallProgress({
 					<div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
 						<div>
 							<p className="island-kicker mb-2">Live install</p>
-							<h3 className="m-0 text-2xl font-semibold text-[var(--sea-ink)]">
+							<h2 className="m-0 text-2xl font-semibold text-[var(--sea-ink)]">
 								{getInstallHeadline(snapshot.status)}
-							</h3>
+							</h2>
 							<p className="mt-3 mb-0 max-w-2xl text-sm text-[var(--sea-ink-soft)] sm:text-base">
 								Stay on this page for live updates, or leave and come back
 								later. The latest install log is replayed when the stream
@@ -178,9 +178,9 @@ export function ServerInstallProgress({
 				<div className="mb-5 flex items-center justify-between gap-4">
 					<div>
 						<p className="island-kicker mb-2">Live logs</p>
-						<h3 className="m-0 text-xl font-semibold text-[var(--sea-ink)]">
+						<h2 className="m-0 text-xl font-semibold text-[var(--sea-ink)]">
 							Install output
-						</h3>
+						</h2>
 					</div>
 					{isRunning ? (
 						<div className="inline-flex items-center gap-2 text-sm text-[var(--sea-ink-soft)]">

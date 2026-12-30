@@ -69,9 +69,9 @@ export function McpServerForm({
 				<p className="island-kicker m-0">
 					{editingId ? "Edit server" : "New server"}
 				</p>
-				<h3 className="m-0 text-2xl font-semibold text-[var(--sea-ink)]">
+				<h2 className="m-0 text-2xl font-semibold text-[var(--sea-ink)]">
 					{editingId ? "Update MCP server" : "Add MCP server"}
-				</h3>
+				</h2>
 			</div>
 
 			<div className="space-y-5">

@@ -73,9 +73,9 @@ function ServerHealthCheckResults({
 			<div className="mt-5 space-y-5">
 				{result.groups.map((group) => (
 					<section key={group.label}>
-						<h4 className="m-0 text-sm font-semibold text-[var(--sea-ink)]">
+						<h3 className="m-0 text-sm font-semibold text-[var(--sea-ink)]">
 							{group.label}
-						</h4>
+						</h3>
 						<ul className="mt-3 space-y-3">
 							{group.items.map((item) => (
 								<li

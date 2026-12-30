@@ -9,47 +9,22 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as TelegramRouteImport } from './routes/telegram'
-import { Route as SettingsRouteImport } from './routes/settings'
-import { Route as LogsRouteImport } from './routes/logs'
-import { Route as LoginRouteImport } from './routes/login'
-import { Route as DashboardRouteImport } from './routes/dashboard'
-import { Route as AiProviderRouteImport } from './routes/ai-provider'
-import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as AiProviderRouteImport } from './routes/ai-provider'
+import { Route as DashboardRouteImport } from './routes/dashboard'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as LogsRouteImport } from './routes/logs'
+import { Route as SettingsRouteImport } from './routes/settings'
+import { Route as TelegramRouteImport } from './routes/telegram'
 import { Route as ServersIndexRouteImport } from './routes/servers.index'
-import { Route as ServersNewRouteImport } from './routes/servers.new'
 import { Route as ServersIdRouteImport } from './routes/servers.$id'
-import { Route as ServersIdInstallRouteImport } from './routes/servers.$id.install'
+import { Route as ServersNewRouteImport } from './routes/servers.new'
+import { Route as ServersIdInstallRouteImport } from './routes/servers.$id_.install'
 
-const TelegramRoute = TelegramRouteImport.update({
-  id: '/telegram',
-  path: '/telegram',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SettingsRoute = SettingsRouteImport.update({
-  id: '/settings',
-  path: '/settings',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LogsRoute = LogsRouteImport.update({
-  id: '/logs',
-  path: '/logs',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LoginRoute = LoginRouteImport.update({
-  id: '/login',
-  path: '/login',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DashboardRoute = DashboardRouteImport.update({
-  id: '/dashboard',
-  path: '/dashboard',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AiProviderRoute = AiProviderRouteImport.update({
-  id: '/ai-provider',
-  path: '/ai-provider',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AboutRoute = AboutRouteImport.update({
@@ -57,9 +32,34 @@ const AboutRoute = AboutRouteImport.update({
   path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const AiProviderRoute = AiProviderRouteImport.update({
+  id: '/ai-provider',
+  path: '/ai-provider',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardRoute = DashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LogsRoute = LogsRouteImport.update({
+  id: '/logs',
+  path: '/logs',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SettingsRoute = SettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TelegramRoute = TelegramRouteImport.update({
+  id: '/telegram',
+  path: '/telegram',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ServersIndexRoute = ServersIndexRouteImport.update({
@@ -67,20 +67,20 @@ const ServersIndexRoute = ServersIndexRouteImport.update({
   path: '/servers/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ServersNewRoute = ServersNewRouteImport.update({
-  id: '/servers/new',
-  path: '/servers/new',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ServersIdRoute = ServersIdRouteImport.update({
   id: '/servers/$id',
   path: '/servers/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ServersNewRoute = ServersNewRouteImport.update({
+  id: '/servers/new',
+  path: '/servers/new',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ServersIdInstallRoute = ServersIdInstallRouteImport.update({
-  id: '/install',
-  path: '/install',
-  getParentRoute: () => ServersIdRoute,
+  id: '/servers/$id_/install',
+  path: '/servers/$id/install',
+  getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
@@ -92,7 +92,7 @@ export interface FileRoutesByFullPath {
   '/logs': typeof LogsRoute
   '/settings': typeof SettingsRoute
   '/telegram': typeof TelegramRoute
-  '/servers/$id': typeof ServersIdRouteWithChildren
+  '/servers/$id': typeof ServersIdRoute
   '/servers/new': typeof ServersNewRoute
   '/servers/': typeof ServersIndexRoute
   '/servers/$id/install': typeof ServersIdInstallRoute
@@ -106,7 +106,7 @@ export interface FileRoutesByTo {
   '/logs': typeof LogsRoute
   '/settings': typeof SettingsRoute
   '/telegram': typeof TelegramRoute
-  '/servers/$id': typeof ServersIdRouteWithChildren
+  '/servers/$id': typeof ServersIdRoute
   '/servers/new': typeof ServersNewRoute
   '/servers': typeof ServersIndexRoute
   '/servers/$id/install': typeof ServersIdInstallRoute
@@ -121,10 +121,10 @@ export interface FileRoutesById {
   '/logs': typeof LogsRoute
   '/settings': typeof SettingsRoute
   '/telegram': typeof TelegramRoute
-  '/servers/$id': typeof ServersIdRouteWithChildren
+  '/servers/$id': typeof ServersIdRoute
   '/servers/new': typeof ServersNewRoute
   '/servers/': typeof ServersIndexRoute
-  '/servers/$id/install': typeof ServersIdInstallRoute
+  '/servers/$id_/install': typeof ServersIdInstallRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -168,7 +168,7 @@ export interface FileRouteTypes {
     | '/servers/$id'
     | '/servers/new'
     | '/servers/'
-    | '/servers/$id/install'
+    | '/servers/$id_/install'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -180,53 +180,19 @@ export interface RootRouteChildren {
   LogsRoute: typeof LogsRoute
   SettingsRoute: typeof SettingsRoute
   TelegramRoute: typeof TelegramRoute
-  ServersIdRoute: typeof ServersIdRouteWithChildren
+  ServersIdRoute: typeof ServersIdRoute
   ServersNewRoute: typeof ServersNewRoute
   ServersIndexRoute: typeof ServersIndexRoute
+  ServersIdInstallRoute: typeof ServersIdInstallRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/telegram': {
-      id: '/telegram'
-      path: '/telegram'
-      fullPath: '/telegram'
-      preLoaderRoute: typeof TelegramRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/settings': {
-      id: '/settings'
-      path: '/settings'
-      fullPath: '/settings'
-      preLoaderRoute: typeof SettingsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/logs': {
-      id: '/logs'
-      path: '/logs'
-      fullPath: '/logs'
-      preLoaderRoute: typeof LogsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/login': {
-      id: '/login'
-      path: '/login'
-      fullPath: '/login'
-      preLoaderRoute: typeof LoginRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/dashboard': {
-      id: '/dashboard'
-      path: '/dashboard'
-      fullPath: '/dashboard'
-      preLoaderRoute: typeof DashboardRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/ai-provider': {
-      id: '/ai-provider'
-      path: '/ai-provider'
-      fullPath: '/ai-provider'
-      preLoaderRoute: typeof AiProviderRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/about': {
@@ -236,11 +202,46 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/ai-provider': {
+      id: '/ai-provider'
+      path: '/ai-provider'
+      fullPath: '/ai-provider'
+      preLoaderRoute: typeof AiProviderRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard': {
+      id: '/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof DashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/logs': {
+      id: '/logs'
+      path: '/logs'
+      fullPath: '/logs'
+      preLoaderRoute: typeof LogsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/settings': {
+      id: '/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof SettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/telegram': {
+      id: '/telegram'
+      path: '/telegram'
+      fullPath: '/telegram'
+      preLoaderRoute: typeof TelegramRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/servers/': {
@@ -250,13 +251,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServersIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/servers/new': {
-      id: '/servers/new'
-      path: '/servers/new'
-      fullPath: '/servers/new'
-      preLoaderRoute: typeof ServersNewRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/servers/$id': {
       id: '/servers/$id'
       path: '/servers/$id'
@@ -264,27 +258,22 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServersIdRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/servers/$id/install': {
-      id: '/servers/$id/install'
-      path: '/install'
+    '/servers/new': {
+      id: '/servers/new'
+      path: '/servers/new'
+      fullPath: '/servers/new'
+      preLoaderRoute: typeof ServersNewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/servers/$id_/install': {
+      id: '/servers/$id_/install'
+      path: '/servers/$id/install'
       fullPath: '/servers/$id/install'
       preLoaderRoute: typeof ServersIdInstallRouteImport
-      parentRoute: typeof ServersIdRoute
+      parentRoute: typeof rootRouteImport
     }
   }
 }
-
-interface ServersIdRouteChildren {
-  ServersIdInstallRoute: typeof ServersIdInstallRoute
-}
-
-const ServersIdRouteChildren: ServersIdRouteChildren = {
-  ServersIdInstallRoute: ServersIdInstallRoute,
-}
-
-const ServersIdRouteWithChildren = ServersIdRoute._addFileChildren(
-  ServersIdRouteChildren,
-)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
@@ -295,9 +284,10 @@ const rootRouteChildren: RootRouteChildren = {
   LogsRoute: LogsRoute,
   SettingsRoute: SettingsRoute,
   TelegramRoute: TelegramRoute,
-  ServersIdRoute: ServersIdRouteWithChildren,
+  ServersIdRoute: ServersIdRoute,
   ServersNewRoute: ServersNewRoute,
   ServersIndexRoute: ServersIndexRoute,
+  ServersIdInstallRoute: ServersIdInstallRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

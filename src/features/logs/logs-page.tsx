@@ -12,8 +12,7 @@ export function LogsPage() {
 		<AppShell
 			userEmail={session.user.email}
 			title="Logs"
-			description="Read the latest install output, review recent restart or update results, and export the current operational history in one place."
-			kicker="Audit Trail"
+			description="Install output and the results of recent restarts and updates. Export them as a file."
 		>
 			<LogsViewer initialLogs={logs ?? { installLogs: [], actionLogs: [] }} />
 		</AppShell>

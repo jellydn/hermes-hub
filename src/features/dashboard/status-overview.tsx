@@ -1,29 +1,17 @@
-import {
-	Activity,
-	Bot,
-	Cpu,
-	LoaderCircle,
-	RefreshCcw,
-	Server,
-	Sparkles,
-	TriangleAlert,
-} from "lucide-react";
-import { type ComponentType, useRef, useState } from "react";
+import { LoaderCircle, RefreshCcw, TriangleAlert } from "lucide-react";
+import { type ReactNode, useRef, useState } from "react";
 
 import { AlertPanel } from "#/components/ui/alert-panel";
 import { alertPanelClass } from "#/components/ui/alert-panel-class";
 import { Button } from "#/components/ui/button";
-import { StatusIcon } from "#/components/ui/status-icon";
 
 import type {
 	DashboardProviderSummary,
-	DashboardServerSummary,
 	DashboardStatusSnapshot,
 	DashboardTelegramSummary,
 	DashboardVpsSummary,
 } from "#/lib/dashboard-status";
 import { formatModelAccessProviderLabel } from "#/lib/provider-labels";
-import { getStatusPillClassName, getStatusPillType } from "#/lib/status-pill";
 import { useMountEffect } from "#/lib/use-mount-effect";
 import { maskHost } from "#/lib/utils";
 
@@ -192,17 +180,15 @@ export function DashboardStatusOverview({
 	return (
 		<section className="space-y-6" aria-label="Dashboard status overview">
 			<section
-				className="island-shell relative overflow-hidden rounded-[2rem] px-6 py-8 sm:px-8"
+				className="island-shell rounded-[2rem] px-6 py-8 sm:px-8"
 				aria-live="polite"
 				aria-atomic="true"
 			>
-				<div className="pointer-events-none absolute -left-16 top-0 h-48 w-48 rounded-full bg-[radial-gradient(circle,rgba(79,184,178,0.24),transparent_70%)]" />
-				<div className="relative flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+				<div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
 					<div>
-						<p className="island-kicker mb-3">Status snapshot</p>
-						<h3 className="display-title mb-3 text-3xl font-bold tracking-tight text-[var(--sea-ink)] sm:text-4xl">
-							{snapshot?.server?.label ?? "Connect your first VPS"}
-						</h3>
+						<h2 className="display-title mb-3 text-3xl font-bold tracking-tight text-[var(--sea-ink)] sm:text-4xl">
+							{snapshot?.server?.label ?? "No VPS connected"}
+						</h2>
 						<p className="m-0 max-w-2xl text-sm text-[var(--sea-ink-soft)] sm:text-base">
 							{snapshot?.server
 								? `${maskHost(snapshot.server.host)}${
@@ -214,7 +200,7 @@ export function DashboardStatusOverview({
 												}`
 											: ""
 									}`
-								: "Connect your first VPS to get started."}
+								: "Connect a VPS and HermesHub installs Hermes on it and keeps watch."}
 						</p>
 						{snapshot?.server?.supportLevel === "untested" ? (
 							<AlertPanel
@@ -235,7 +221,7 @@ export function DashboardStatusOverview({
 									? `View ${snapshot.serverCount} server${
 											snapshot.serverCount === 1 ? "" : "s"
 										}`
-									: "Connect your first VPS"}
+									: "Connect a VPS"}
 							</a>
 						</Button>
 						<Button
@@ -262,6 +248,11 @@ export function DashboardStatusOverview({
 							)}
 							<span>Refresh now</span>
 						</Button>
+						{snapshot ? (
+							<p className="m-0 text-sm text-[var(--sea-ink-soft)] tabular-nums">
+								Updated {formatRelativeTimestamp(snapshot.generatedAt)}
+							</p>
+						) : null}
 					</div>
 				</div>
 			</section>
@@ -287,24 +278,29 @@ export function DashboardStatusOverview({
 				</section>
 			) : null}
 
-			{snapshot?.server ? null : (
-				<section className="island-shell rounded-[2rem] p-6">
-					<p className="island-kicker mb-2">Empty state</p>
-					<p className="m-0 text-base text-[var(--sea-ink-soft)]">
-						Connect your first VPS to get started.
-					</p>
-				</section>
-			)}
-
 			{showLoadingSkeleton ? <DashboardSkeletonGrid /> : null}
 
-			{showCardErrors ? (
-				<DashboardErrorGrid
-					message={fetchError ?? "Unable to load dashboard cards."}
-					onRetry={() => {
-						void refreshStatus();
-					}}
-				/>
+			{showCardErrors && !pollingPaused ? (
+				<section
+					className={alertPanelClass(
+						"error",
+						"flex flex-col items-start justify-between gap-4 px-4 py-3 text-sm sm:flex-row sm:items-center",
+					)}
+					role="alert"
+				>
+					<span className="text-[var(--alert-error-fg)]">
+						Status not loaded. {fetchError}
+					</span>
+					<Button
+						type="button"
+						variant="secondary"
+						onClick={() => {
+							void refreshStatus();
+						}}
+					>
+						Retry
+					</Button>
+				</section>
 			) : null}
 
 			{snapshot ? (
@@ -319,23 +315,17 @@ export function DashboardStatusOverview({
 						</output>
 					) : null}
 
-					<section className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-						<ServerInventoryCard
-							server={snapshot.server}
-							serverCount={snapshot.serverCount}
-						/>
+					<section className="grid gap-4 md:grid-cols-2">
 						<StatusCard
-							icon={Activity}
 							label="Agent status"
 							title={snapshot.agent.status === "online" ? "Online" : "Offline"}
-							status={snapshot.agent.status}
 							detail={snapshot.agent.detail}
 							meta={
 								snapshot.agent.updatedAt
 									? `Updated ${formatRelativeTimestamp(
 											snapshot.agent.updatedAt,
 										)}`
-									: "Waiting for first install"
+									: undefined
 							}
 						/>
 						<VpsHealthCard
@@ -345,86 +335,19 @@ export function DashboardStatusOverview({
 						<ProviderCard provider={snapshot.provider} />
 						<TelegramCard telegram={snapshot.telegram} />
 					</section>
-
-					<section className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_280px]">
-						<section className="island-shell rounded-[2rem] p-6">
-							<p className="island-kicker mb-2">Snapshot notes</p>
-							<h3 className="m-0 text-xl font-semibold text-[var(--sea-ink)]">
-								Latest dashboard refresh
-							</h3>
-							<p className="mt-3 mb-0 text-sm text-[var(--sea-ink-soft)]">
-								The dashboard polls every 30 seconds, backs off to 60 then 120
-								seconds if refreshes fail, and pauses automatic updates after
-								three consecutive failures until you retry.
-							</p>
-						</section>
-						<section className="island-shell rounded-[2rem] p-6">
-							<p className="island-kicker mb-2">Last refresh</p>
-							<p className="m-0 text-xl font-semibold text-[var(--sea-ink)]">
-								{formatRelativeTimestamp(snapshot.generatedAt)}
-							</p>
-						</section>
-					</section>
 				</>
 			) : null}
 		</section>
 	);
 }
 
-function ServerInventoryCard({
-	server,
-	serverCount,
-}: {
-	server: DashboardServerSummary | null;
-	serverCount: number;
-}) {
-	return (
-		<article className="island-shell rounded-[2rem] p-5">
-			<div className="mb-4 inline-flex rounded-2xl border border-[var(--chip-line)] bg-[var(--chip-bg)] p-3 text-[var(--sea-ink)]">
-				<Server className="h-5 w-5" />
-			</div>
-			<div className="flex items-start justify-between gap-4">
-				<div>
-					<p className="island-kicker mb-2">Servers</p>
-					<h3 className="m-0 text-lg font-semibold text-[var(--sea-ink)]">
-						{serverCount} server{serverCount === 1 ? "" : "s"}
-					</h3>
-				</div>
-				<span
-					className={getStatusPillClassName(
-						serverCount > 0 ? "connected" : "disconnected",
-					)}
-				>
-					<StatusIcon
-						status={getStatusPillType(
-							serverCount > 0 ? "connected" : "disconnected",
-						)}
-						size={3.5}
-					/>
-					{serverCount > 0 ? "ready" : "empty"}
-				</span>
-			</div>
-			<p className="mt-3 text-sm text-[var(--sea-ink-soft)]">
-				{server
-					? `Latest server: ${server.label} · ${maskHost(server.host)}`
-					: "Add your first VPS to unlock installs, health checks, and recovery actions."}
-			</p>
-			<Button asChild variant="secondary" className="mt-4">
-				<a href="/servers">Open server list</a>
-			</Button>
-		</article>
-	);
-}
-
 function ProviderCard({ provider }: { provider: DashboardProviderSummary }) {
 	return (
 		<StatusCard
-			icon={Sparkles}
 			label="AI provider"
 			title={formatDashboardProviderLabel(provider.provider)}
-			status={provider.status}
 			detail={provider.detail}
-			meta={provider.model ? `Model: ${provider.model}` : "No active provider"}
+			meta={provider.model ? `Model: ${provider.model}` : undefined}
 		/>
 	);
 }
@@ -432,12 +355,9 @@ function ProviderCard({ provider }: { provider: DashboardProviderSummary }) {
 function TelegramCard({ telegram }: { telegram: DashboardTelegramSummary }) {
 	return (
 		<StatusCard
-			icon={Bot}
 			label="Telegram"
 			title={telegram.botUsername ? `@${telegram.botUsername}` : "Disconnected"}
-			status={telegram.status}
 			detail={telegram.detail}
-			meta={telegram.botUsername ? "Connected" : "No Telegram bot connected"}
 		/>
 	);
 }
@@ -451,103 +371,88 @@ function VpsHealthCard({
 }) {
 	if (vps.status === "error") {
 		return (
-			<article className="island-shell rounded-[2rem] p-5">
-				<div className="mb-4 inline-flex rounded-2xl border border-[var(--alert-error-border)] bg-[var(--alert-error-bg)] p-3 text-[var(--alert-error-fg)]">
-					<TriangleAlert className="h-5 w-5" />
-				</div>
-				<p className="island-kicker mb-2">VPS health</p>
-				<h3 className="m-0 text-lg font-semibold text-[var(--sea-ink)]">
-					Metrics unavailable
-				</h3>
-				<p className="mt-3 text-sm text-[var(--sea-ink-soft)]">
-					{vps.error ?? vps.detail}
-				</p>
+			<StatusCard
+				label="VPS health"
+				title="Metrics unavailable"
+				detail={vps.error ?? vps.detail}
+			>
 				<Button
 					type="button"
 					variant="secondary"
-					className="mt-4"
+					className="mt-4 self-start"
 					onClick={onRetry}
 				>
-					<RefreshCcw className="h-4 w-4" />
+					<RefreshCcw className="h-4 w-4" aria-hidden="true" />
 					<span>Retry</span>
 				</Button>
-			</article>
+			</StatusCard>
+		);
+	}
+
+	if (vps.status === "disconnected") {
+		return (
+			<StatusCard
+				label="VPS health"
+				title="Not connected"
+				detail={vps.detail}
+			/>
 		);
 	}
 
 	return (
-		<article className="island-shell rounded-[2rem] p-5">
-			<div className="mb-4 inline-flex rounded-2xl border border-[var(--chip-line)] bg-[var(--chip-bg)] p-3 text-[var(--sea-ink)]">
-				<Cpu className="h-5 w-5" />
-			</div>
-			<div className="flex items-start justify-between gap-4">
-				<div>
-					<p className="island-kicker mb-2">VPS health</p>
-					<h3 className="m-0 text-lg font-semibold text-[var(--sea-ink)]">
-						{vps.status === "warning" ? "Watch closely" : "Healthy"}
-					</h3>
-				</div>
-				<span className={getStatusPillClassName(vps.status)}>
-					<StatusIcon status={getStatusPillType(vps.status)} size={3.5} />
-					{vps.status}
-				</span>
-			</div>
-			<p className="mt-3 text-sm text-[var(--sea-ink-soft)]">{vps.detail}</p>
-			<div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-3">
+		<StatusCard
+			label="VPS health"
+			title={vps.status === "warning" ? "Watch closely" : "Healthy"}
+			detail={vps.detail}
+			meta={[
+				vps.uptime,
+				vps.updatedAt
+					? `Updated ${formatRelativeTimestamp(vps.updatedAt)}`
+					: "Waiting for live check",
+			]
+				.filter(Boolean)
+				.join(", ")}
+		>
+			<dl className="mt-4 mb-0 grid grid-cols-3 gap-2">
 				<MetricStat label="CPU" value={formatPercent(vps.cpu)} />
 				<MetricStat label="Memory" value={formatPercent(vps.memory)} />
 				<MetricStat label="Disk" value={formatPercent(vps.disk)} />
-			</div>
-			<p className="mt-4 mb-0 text-sm text-[var(--sea-ink-soft)]">
-				{vps.uptime ? `${vps.uptime} · ` : ""}
-				{vps.updatedAt
-					? `Updated ${formatRelativeTimestamp(vps.updatedAt)}`
-					: "Waiting for live check"}
-			</p>
-		</article>
+			</dl>
+		</StatusCard>
 	);
 }
 
 function StatusCard({
+	children,
 	detail,
-	icon: Icon,
 	label,
 	meta,
-	status,
 	title,
 }: {
+	children?: ReactNode;
 	detail: string;
-	icon: ComponentType<{ className?: string }>;
 	label: string;
-	meta: string;
-	status: "online" | "offline" | "connected" | "disconnected";
+	meta?: string;
 	title: string;
 }) {
 	return (
-		<article className="island-shell rounded-[2rem] p-5">
-			<div className="mb-4 inline-flex rounded-2xl border border-[var(--chip-line)] bg-[var(--chip-bg)] p-3 text-[var(--sea-ink)]">
-				<Icon className="h-5 w-5" />
-			</div>
-			<div className="flex items-start justify-between gap-4">
-				<div>
-					<p className="island-kicker mb-2">{label}</p>
-					<h3 className="m-0 text-lg font-semibold text-[var(--sea-ink)]">
-						{title}
-					</h3>
-				</div>
-				<span className={getStatusPillClassName(status)}>
-					<StatusIcon status={getStatusPillType(status)} size={3.5} />
-					{status}
-				</span>
-			</div>
-			<p className="mt-3 text-sm text-[var(--sea-ink-soft)]">{detail}</p>
-			<p className="mt-4 mb-0 text-sm text-[var(--sea-ink)]">{meta}</p>
+		<article className="island-shell flex flex-col rounded-[2rem] p-5">
+			<p className="island-kicker mb-2">{label}</p>
+			<h2 className="m-0 text-lg font-semibold text-[var(--sea-ink)]">
+				{title}
+			</h2>
+			<p className="mt-2 mb-0 text-sm text-[var(--sea-ink-soft)]">{detail}</p>
+			{children}
+			{meta ? (
+				<p className="mt-4 mb-0 text-sm text-[var(--sea-ink-soft)] tabular-nums">
+					{meta}
+				</p>
+			) : null}
 		</article>
 	);
 }
 
 const dashboardSkeletonCards = [
-	"servers",
 	"agent",
 	"vps",
 	"provider",
@@ -557,14 +462,13 @@ const dashboardSkeletonCards = [
 function DashboardSkeletonGrid() {
 	return (
 		<section
-			className="grid gap-4 md:grid-cols-2 xl:grid-cols-3"
+			className="grid gap-4 md:grid-cols-2"
 			aria-label="Loading dashboard status"
 		>
 			{dashboardSkeletonCards.map((card) => (
 				<article key={card} className="island-shell rounded-[2rem] p-5">
-					<div className="animate-pulse space-y-4">
-						<div className="h-12 w-12 rounded-2xl bg-[var(--chip-bg)]" />
-						<div className="h-4 w-24 rounded-full bg-[var(--chip-bg)]" />
+					<div className="animate-pulse space-y-3">
+						<div className="h-3 w-20 rounded-full bg-[var(--chip-bg)]" />
 						<div className="h-6 w-36 rounded-full bg-[var(--chip-bg)]" />
 						<div className="h-4 w-full rounded-full bg-[var(--chip-bg)]" />
 						<div className="h-4 w-2/3 rounded-full bg-[var(--chip-bg)]" />
@@ -575,51 +479,15 @@ function DashboardSkeletonGrid() {
 	);
 }
 
-function DashboardErrorGrid({
-	message,
-	onRetry,
-}: {
-	message: string;
-	onRetry: () => void;
-}) {
-	return (
-		<section className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-			{["Servers", "Agent status", "VPS health", "AI provider", "Telegram"].map(
-				(label) => (
-					<article key={label} className="island-shell rounded-[2rem] p-5">
-						<div className="mb-4 inline-flex rounded-2xl border border-[var(--alert-error-border)] bg-[var(--alert-error-bg)] p-3 text-[var(--alert-error-fg)]">
-							<TriangleAlert className="h-5 w-5" />
-						</div>
-						<p className="island-kicker mb-2">{label}</p>
-						<h3 className="m-0 text-lg font-semibold text-[var(--sea-ink)]">
-							Unable to load
-						</h3>
-						<p className="mt-3 text-sm text-[var(--sea-ink-soft)]">{message}</p>
-						<Button
-							type="button"
-							variant="secondary"
-							className="mt-4"
-							onClick={onRetry}
-						>
-							<RefreshCcw className="h-4 w-4" />
-							<span>Retry</span>
-						</Button>
-					</article>
-				),
-			)}
-		</section>
-	);
-}
-
 function MetricStat({ label, value }: { label: string; value: string }) {
 	return (
-		<div className="rounded-[1.5rem] border border-[var(--chip-line)] bg-[var(--chip-bg)] px-4 py-4">
-			<p className="m-0 text-xs font-semibold uppercase tracking-[0.18em] text-[var(--sea-ink-soft)]">
+		<div className="rounded-xl border border-[var(--chip-line)] bg-[var(--chip-bg)] px-3 py-3">
+			<dt className="text-xs font-medium text-[var(--sea-ink-soft)]">
 				{label}
-			</p>
-			<p className="mt-2 mb-0 text-2xl font-semibold text-[var(--sea-ink)]">
+			</dt>
+			<dd className="m-0 mt-1 text-xl font-semibold text-[var(--sea-ink)] tabular-nums">
 				{value}
-			</p>
+			</dd>
 		</div>
 	);
 }

@@ -14,7 +14,6 @@ export function TelegramPage() {
 			userEmail={session.user.email}
 			title="Telegram"
 			description="Connect your Telegram bot, deploy it to Hermes, and test the integration."
-			kicker="Chat Channels"
 		>
 			<TelegramSettings
 				initialConfig={telegramConfig ?? null}
