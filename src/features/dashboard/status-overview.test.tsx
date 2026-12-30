@@ -69,7 +69,7 @@ describe("DashboardStatusOverview", () => {
 		).toBeTruthy();
 	});
 
-	it("shows retryable error cards when the initial fetch fails", async () => {
+	it("shows one retryable error when the initial fetch fails", async () => {
 		fetchMock.mockResolvedValueOnce(
 			new Response(JSON.stringify({ error: "Network down" }), {
 				status: 502,
@@ -81,9 +81,8 @@ describe("DashboardStatusOverview", () => {
 
 		await flushAsyncWork();
 
-		expect(screen.getAllByText(/unable to load/i)).toHaveLength(5);
-
-		expect(screen.getAllByRole("button", { name: /retry/i })).toHaveLength(5);
+		expect(screen.getByRole("alert").textContent).toContain("Network down");
+		expect(screen.getAllByRole("button", { name: /^retry$/i })).toHaveLength(1);
 	});
 
 	it("backs off polling after failures and resets to 30 seconds after success", async () => {
