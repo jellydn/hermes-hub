@@ -3,7 +3,7 @@ import { getRouteApi } from "@tanstack/react-router";
 import { AppShell } from "#/features/dashboard/app-shell";
 import { ServerInstallProgress } from "#/features/servers/install-progress";
 
-const serverInstallRouteApi = getRouteApi("/servers/$id/install");
+const serverInstallRouteApi = getRouteApi("/servers/$id_/install");
 
 export function ServerInstallPage() {
 	const { session } = serverInstallRouteApi.useRouteContext();

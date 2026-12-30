@@ -15,7 +15,7 @@ vi.mock("#/lib/session", async () => {
 });
 
 import { assertRouteComponent } from "#/test-helpers/route-mocks";
-import { Route } from "./servers.$id.install";
+import { Route } from "./servers.$id_.install";
 
 describe("/servers/$id/install route", () => {
 	it("renders ServerInstallPage component", () => {
