@@ -57,9 +57,9 @@ export function ProviderSelectionPanel({
 	return (
 		<section className="island-shell rounded-[2rem] p-6 sm:p-8">
 			<div className="mb-8 flex flex-col gap-3">
-				<h2 className="m-0 text-2xl font-semibold text-[var(--sea-ink)]">
+				<h3 className="m-0 text-2xl font-semibold text-[var(--sea-ink)]">
 					Connect with an API key
-				</h2>
+				</h3>
 				<p className="m-0 max-w-2xl text-sm text-[var(--sea-ink-soft)] sm:text-base">
 					Pick an API provider, save your settings, and validate the connection
 					before deploying to Hermes.
@@ -94,9 +94,9 @@ export function ProviderSelectionPanel({
 							</div>
 							<div className="space-y-2">
 								<div className="flex items-center justify-between gap-3">
-									<h3 className="m-0 text-base font-semibold text-[var(--sea-ink)]">
+									<h4 className="m-0 text-base font-semibold text-[var(--sea-ink)]">
 										{option.label}
-									</h3>
+									</h4>
 									<span
 										className={[
 											"rounded-full px-3 py-1 text-xs font-semibold",
